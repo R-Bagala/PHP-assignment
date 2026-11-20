@@ -16,41 +16,42 @@ if(isset($_POST["login"]))
   if ($username == "" || $password == "")
   {
     $message = "Please enter username and password.";
-    else
-    {
-       //escape special characters to ensure the string is safe for use
-      $username = mysqli_real_escape_string($d, $username);
-      $password = mysqli_real_escape_string($d, $password);
+  }
+  else
+  {
+    //escape special characters to ensure the string is safe for use
+    $username = mysqli_real_escape_string($d, $username);
+    $password = mysqli_real_escape_string($d, $password);
 
-      //removes html tags
-      $username = strip_tags($username);
-      $password = strip_tags($password);
+    //removes html tags
+    $username = strip_tags($username);
+    $password = strip_tags($password);
 
       //mysqli commands
-      $sql = "SELECT Spectator_ID FROM Spectator WHERE Username="$username" AND Password="$password"";
-      $result = mysqli_query($d, sql);
-      if(!$result)
+    $sql = "SELECT Spectator_ID FROM Spectator WHERE Username='$username' AND Password='$password'";
+    $result = mysqli_query($d, $sql);
+    if(!$result)
+    {
+      print("$sql produced an error: " .mysql_error($d));
+    }
+    else
+    {
+      $row=mysqli_fetch_row($result);
+      //sends the spectator with the correct details to the matches page
+      if($row!==FALSE)
       {
-        print(“$sql produced an error: ” .mysql_error());
+        $_SESSION["spectator_id"]= $row[0];
+        header("Location: matches.php");
+        exit;
       }
+          //message for when details are not correct
       else
       {
-        $row=mysqli_fetch_row($result);
-        //sends the spectator with the correct details to the matches page
-        if($row!==FALSE)
-        {
-          $_SESSION["spectator_id"]=$=row[0];
-          header("Location: matches.php");
-          exit;
-        //
-        else
-        {
-          $message = "Please enter username and password.";
-        }
-        }
+        $message = "Please enter username and password.";
       }
+
     }
-  }
+   }
 }
 ?>
 
