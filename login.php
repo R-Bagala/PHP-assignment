@@ -27,13 +27,34 @@ if(isset($_POST["login"]))
       $password = strip_tags($password);
 
       //mysqli commands
-
       $sql = "SELECT Spectator_ID FROM Spectator WHERE Username="$username" AND Password="$password"";
+      $result = mysqli_query($d, sql);
+      if(!$result)
+      {
+        print(“$sql produced an error: ” .mysql_error());
+      }
+      else
+      {
+        $row=mysqli_fetch_row($result);
+        //sends the spectator with the correct details to the matches page
+        if($row!==FALSE)
+        {
+          $_SESSION["spectator_id"]=$=row[0];
+          header("Location: matches.php");
+          exit;
+        //
+        else
+        {
+          $message = "Please enter username and password.";
+        }
+        }
+      }
     }
   }
 }
 ?>
 
+//creating the form
 <html>
 <body>
 <h1>Football Match Booking</h1>
