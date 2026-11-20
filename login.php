@@ -22,7 +22,7 @@ if(isset($_POST["login"]))
       $username = mysqli_real_escape_string($d, $username);
       $password = mysqli_real_escape_string($d, $password);
 
-      //
+      //removes html tags
       $username = strip_tags($username);
       $password = strip_tags($password);
 
