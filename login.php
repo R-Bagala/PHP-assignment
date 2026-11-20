@@ -12,19 +12,23 @@ if(isset($_POST["login"]))
   $username = $_POST["username"];
   $username = $_post["password"];
 
+// to check if the details are missing
   if ($username == "" || $password == "")
   {
     $message = "Please enter username and password.";
     else
     {
+       //escape special characters to ensure the string is safe for use
       $username = mysqli_real_escape_string($d, $username);
       $password = mysqli_real_escape_string($d, $password);
+
+      //
       $username = strip_tags($username);
       $password = strip_tags($password);
 
       //mysqli commands
 
-      $sql = "SELECT Spectator_ID FROM Spectator WHERE Username="$username" AND Password="$password"
+      $sql = "SELECT Spectator_ID FROM Spectator WHERE Username="$username" AND Password="$password"";
     }
   }
 }
