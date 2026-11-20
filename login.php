@@ -37,14 +37,15 @@ if(isset($_POST["login"]))
     else
     {
       $row=mysqli_fetch_row($result);
+
       //sends the spectator with the correct details to the matches page
-      if($row!==FALSE)
+      if(($row !== null && $row !== FALSE))
       {
         $_SESSION["spectator_id"]= $row[0];
         header("Location: matches.php");
         exit;
       }
-          //message for when details are not correct
+      //message for when details are not correct
       else
       {
         $message = "Please enter username and password.";
