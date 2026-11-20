@@ -9,8 +9,8 @@ $message = "";
 
 if(isset($_POST["login"]))
 {
-  $username = $_POST["username"];
-  $username = $_post["password"];
+  $username = $_POST["username"]; //takes values entered from html and stores them in variables
+  $password = $_POST["password"];
 
 // to check if the details are missing
   if ($username == "" || $password == "")
