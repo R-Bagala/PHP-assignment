@@ -61,7 +61,6 @@ if(isset($_POST["login"]))
 <h1>Football Match Booking</h1>
 <?php echo $message; ?>
 <form action="login.php" method="post">
-  //asking for spectator inputs
     Username: <input type="text" name="username">
     Password: <input type="text" name="password">
     <input type="submit" name="login" value="log in">
