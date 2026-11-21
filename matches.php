@@ -32,17 +32,19 @@ if (!$result)
 <?php echo $message; ?>
 
 <?php
-if ($result)
-{
-  while($row = mysqli_fetch_row($result))
-  {
-  //display of matches
-    echo"<p>";
-    echo $row[1] . " on " . $row[3];
-    echo " (Spaces left: " . $row[4] . ") ";
-    echo "<a href='book.php?match_id=" . $row[0] . "'>Book</a>";
-    echo "</p>";
-  }
+if ($result) {
+    $num_rows = mysqli_num_rows($result);
+    if ($num_rows == 0) {
+        echo "<p>No matches are currently available.</p>";
+    } else {
+        while ($row = mysqli_fetch_row($result)) {
+            echo "<p>";
+            echo $row[1] . " on " . $row[3];
+            echo " (Spaces left: " . $row[4] . ") ";
+            echo "<a href='book.php?match_id=" . $row[0] . "'>Book</a>";
+            echo "</p>";
+        }
+    }
 }
 ?>
 
