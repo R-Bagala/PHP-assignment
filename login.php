@@ -28,7 +28,7 @@ if(isset($_POST["login"]))
     $password = strip_tags($password);
 
       //mysqli commands
-    $sql = "SELECT Spectator_ID FROM Spectator WHERE Username='$username' AND Password='$password'";
+    $sql = "SELECT Spectator_ID FROM spectator WHERE Username='$username' AND Password='$password'";
     $result = mysqli_query($d, $sql);
     if(!$result)
     {
