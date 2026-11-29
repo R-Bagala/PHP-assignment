@@ -1,1 +1,1 @@
-# PHP-assignment
+Repo for database assignment
